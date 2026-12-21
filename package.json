@@ -13,7 +13,7 @@
     "seed": "npm --prefix server run seed"
   },
   "devDependencies": {
-    "concurrently": "^9.1.0"
+    "concurrently": "^10.1.0"
   },
   "dependencies": {
     "streakmates-mern": "file:"
