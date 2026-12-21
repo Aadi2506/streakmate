@@ -1,0 +1,238 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Base Surfaces */
+    --background: 240 20% 99%;
+    --foreground: 224 45% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 224 45% 12%;
+    --card-border: 220 18% 90%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 45% 12%;
+    --popover-border: 220 18% 88%;
+
+    --muted: 220 14% 94%;
+    --muted-foreground: 220 12% 46%;
+
+    --border: 220 18% 90%;
+    --input: 220 18% 90%;
+    --ring: 262 83% 58%;
+
+    /* Brand / Primary: Electric Violet -> Indigo */
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+    --primary-gradient-from: #7c3aed;
+    --primary-gradient-to: #4f46e5;
+
+    /* Energy / Streaks: Sunrise Orange -> Amber */
+    --energy: 27 100% 55%;
+    --energy-foreground: 0 0% 100%;
+    --energy-gradient-from: #ff7a18;
+    --energy-gradient-to: #ffb800;
+
+    /* Mint / Success / On-track */
+    --mint: 163 86% 46%;
+    --mint-foreground: 224 45% 10%;
+    --mint-soft: 163 86% 94%;
+
+    /* Highlights: Bright Cyan & Hot Pink */
+    --cyan-highlight: 189 94% 48%;
+    --pink-highlight: 338 100% 65%;
+
+    /* Kind "Slipped" Supportive State (Warm lavender / sand - NO red) */
+    --supportive-bg: 250 100% 97%;
+    --supportive-border: 250 60% 88%;
+    --supportive-text: 250 40% 32%;
+
+    /* Glass and Shadows */
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(226, 232, 240, 0.8);
+    --glow-primary: rgba(124, 58, 237, 0.2);
+    --glow-energy: rgba(255, 122, 24, 0.25);
+    --glow-mint: rgba(16, 217, 160, 0.25);
+
+    /* Radius */
+    --radius: 1rem;
+  }
+
+  .dark {
+    /* Dark Surface (Deep midnight navy / ink) */
+    --background: 226 48% 6%; /* #080D1A */
+    --foreground: 210 40% 98%;
+
+    --card: 224 40% 9%; /* Elevated ink surface */
+    --card-foreground: 210 40% 98%;
+    --card-border: 222 30% 18%;
+
+    --popover: 224 40% 9%;
+    --popover-foreground: 210 40% 98%;
+    --popover-border: 222 30% 20%;
+
+    --muted: 223 35% 14%;
+    --muted-foreground: 217 20% 65%;
+
+    --border: 222 30% 18%;
+    --input: 222 30% 18%;
+    --ring: 262 83% 66%;
+
+    /* Brand / Primary: Electric Violet -> Indigo */
+    --primary: 262 83% 62%;
+    --primary-foreground: 0 0% 100%;
+    --primary-gradient-from: #8b5cf6;
+    --primary-gradient-to: #6366f1;
+
+    /* Energy / Streaks: Sunrise Orange -> Amber */
+    --energy: 27 100% 55%;
+    --energy-foreground: 0 0% 100%;
+    --energy-gradient-from: #ff7a18;
+    --energy-gradient-to: #ffb800;
+
+    /* Mint / Success */
+    --mint: 163 86% 46%;
+    --mint-foreground: 224 45% 6%;
+    --mint-soft: 163 86% 12%;
+
+    /* Highlights */
+    --cyan-highlight: 189 94% 53%;
+    --pink-highlight: 338 100% 68%;
+
+    /* Kind "Slipped" Supportive State */
+    --supportive-bg: 250 35% 14%;
+    --supportive-border: 250 30% 26%;
+    --supportive-text: 250 80% 88%;
+
+    /* Glass and Shadows */
+    --glass-bg: rgba(13, 20, 36, 0.78);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glow-primary: rgba(139, 92, 246, 0.35);
+    --glow-energy: rgba(255, 122, 24, 0.35);
+    --glow-mint: rgba(16, 217, 160, 0.35);
+  }
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  overflow-x: hidden;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Glass card utility */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+}
+
+/* Radiant glow utilities */
+.glow-primary {
+  box-shadow: 0 0 25px -4px var(--glow-primary);
+}
+.glow-energy {
+  box-shadow: 0 0 25px -4px var(--glow-energy);
+}
+.glow-mint {
+  box-shadow: 0 0 25px -4px var(--glow-mint);
+}
+
+/* Shimmer animation for milestone badges and 90+ streaks */
+@keyframes rainbow-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-rainbow {
+  background: linear-gradient(90deg, #ff7a18, #ffb800, #10d9a0, #22d3ee, #7c3aed, #ff4d8d, #ff7a18);
+  background-size: 300% 300%;
+  animation: rainbow-shimmer 6s ease infinite;
+}
+
+@keyframes flame-float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.05);
+  }
+}
+
+.animate-flame {
+  animation: flame-float 2.4s ease-in-out infinite;
+}
+
+/* Soft pulse for badges */
+@keyframes badge-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.92;
+  }
+}
+
+.animate-badge-pulse {
+  animation: badge-pulse 2s ease-in-out infinite;
+}
+
+/* Smooth fade in */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

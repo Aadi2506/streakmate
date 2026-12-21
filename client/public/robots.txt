@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /challenges
+Disallow: /challenges/*
+Disallow: /profile
+Disallow: /settings
+Disallow: /friends
+Disallow: /focus
+Disallow: /education
+Disallow: /store
+Disallow: /admin
+Disallow: /admin/*
+Disallow: /api/
+Disallow: /api/*
+Disallow: /reset-password
+Disallow: /forgot-password
